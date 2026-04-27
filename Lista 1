@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de Deseos Caleb</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #eef2ff, #fdf2f8);
+      margin: 0;
+      padding: 20px;
+    }
+    .container { max-width: 900px; margin: auto; }
+    h1 { text-align: center; margin-bottom: 25px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+    }
+    .card {
+      background: white;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      transition: 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); }
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      background: #eee;
+    }
+    .content { padding: 12px; }
+    .title { font-weight: 500; margin-bottom: 10px; }
+    .actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .btn {
+      background: #6366f1;
+      color: white;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+      text-decoration: none;
+    }
+    .done { opacity: 0.5; text-decoration: line-through; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎁 Lista de Deseos para Caleb</h1>
+    <div class="grid" id="list"></div>
+  </div>
+
+<script>
+const items = [
+  {name:"Mudador IKEA", link:"https://www.ikea.com/cl/es/p/skoetsam-mudador-blanco-50251798/"},
+  {name:"Canguro porta bebé", link:"https://www.falabella.com/falabella-cl/product/119223480/canguro-porta-bebe-fisher-price-negro-bb310/119223481"},
+  {name:"Shotblocker", link:"https://www.mercadolibre.cl/shotblocker--reductor-de-dolor-de-inyecciones-y-agujas/up/MLCU137256997"},
+  {name:"Cubre colchón impermeable", link:"https://www.mercadolibre.cl/cubre-colchon-2-plazas-impermeable-blanco-rayado-poliester-zee-dreams/p/MLC35256235"},
+  {name:"Esterilizador mamaderas", link:"https://www.mercadolibre.cl/calentador-de-mamaderas-cuatr-esterilizador-mamaderas-8-en-1/up/MLCU3035543059"},
+  {name:"Gel baño Mustela", link:"https://www.mercadolibre.cl/mustela-gel-de-bano-bebe-500-ml-andina-grains/up/MLCU2972900898"},
+  {name:"Shampoo bebé Eucerin", link:"https://www.mercadolibre.cl/baby-bano-shampoo-eucerin-400ml/p/MLC19819325"},
+  {name:"Crema bebé Eucerin", link:"https://www.mercadolibre.cl/baby-crema-corporal-x-400ml-eucerin/up/MLCU3280468907"},
+  {name:"Extractor leche", link:"https://www.lider.cl/ip/lactancia/extractor-de-leche-electrico-momcozy-wearable-breast-pump-s9-pro-24mm-gris/00072950355365"},
+  {name:"Bolsas leche materna", link:"https://www.mercadolibre.cl/150-pzas-bolsas-para-leche-materna-250mlrecolector-de-leche-materna-doble-sello-antifugas-con-boligrafoautoplanchables-y-preesterilizadaspara-congeladorrefrigeracion-y-recolector-de-leche-150pcs/p/MLC66143730"},
+  {name:"Pañales Lider", link:"https://super.lider.cl/ip/panales-y-muda/00040000623081"},
+  {name:"Pañales Aiwibi", link:"https://articulo.mercadolibre.cl/MLC-1519690767-panales-aiwibi-premium-elige-talla-p-m-g-xg-xxgxxxg-_JM"},
+  {name:"Alfombra bebé", link:"https://www.isistore.cl/producto/alfombra-de-espuma-plegable-reversible-1-80x2-00mts-20mm-osos-ciudad/"},
+  {name:"Toallas húmedas", link:"https://super.lider.cl/ip/panales-y-toallas-humedas/00509951400143"},
+  {name:"Cepillos mamaderas", link:"https://www.falabella.com/falabella-cl/product/133056509/set-cepillos-silicona-para-mamaderas-con-escurridor-celeste/133056510"},
+  {name:"Aspirador nasal", link:"https://www.falabella.com/falabella-cl/product/140928208/aspirador-nasal-para-bebe-saca-mocos-electrico-limpiador/140928209"},
+  {name:"Cámara bebé", link:"https://www.falabella.com/falabella-cl/product/125457574/camara-monitor-de-video-para-bebes-portatil-con-musica/125457575"},
+  {name:"Set aseo bebé", link:"https://www.falabella.com/falabella-cl/product/153204378/set-aseo-salud-bebe-20-piezas-higiene-recien-nacido-cuidados/153204379"},
+  {name:"Mochila mudador", link:"https://infanti.cl/products/mochila-mudador-backpack-carbono"},
+  {name:"Mamaderas Avent", link:"https://www.falabella.com/falabella-cl/product/145033078/pack-3-mamaderas-avent-natural-response-+-cepillo-limpiador/145033080"}
+];
+
+const container = document.getElementById("list");
+
+items.forEach((item, i) => {
+  const saved = localStorage.getItem("item_"+i) === "true";
+
+  const card = document.createElement("div");
+  card.className = "card";
+
+  card.innerHTML = `
+    <img src="https://api.microlink.io/?url=${item.link}&screenshot=true&meta=false&embed=screenshot.url" onerror="this.src='https://via.placeholder.com/300x200?text=Producto'">
+    <div class="content ${saved ? 'done':''}">
+      <div class="title">${item.name}</div>
+      <div class="actions">
+        <a class="btn" href="${item.link}" target="_blank">Ver</a>
+        <input type="checkbox" ${saved ? 'checked':''} onchange="toggle(${i}, this)">
+      </div>
+    </div>
+  `;
+
+  container.appendChild(card);
+});
+
+function toggle(i, el){
+  localStorage.setItem("item_"+i, el.checked);
+  location.reload();
+}
+</script>
+</body>
+</html>
